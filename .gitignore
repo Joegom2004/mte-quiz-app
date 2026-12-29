@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+# Rebuilt locally; exam_mode's database stores student names
+*.db

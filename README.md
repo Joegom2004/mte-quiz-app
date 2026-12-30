@@ -2,7 +2,7 @@
 
 A desktop quiz app for revising Mechatronics Engineering courses, built with Python, Tkinter and SQLite. It holds 555 multiple-choice questions across 26 courses from 200 to 500 level, each split into Easy, Medium and Hard.
 
-There are two versions, and both use the same question bank.
+There are two versions. Both use the same question bank and shuffle the answer options each time a quiz starts.
 
 | | Practice mode | Exam mode |
 | --- | --- | --- |
@@ -46,5 +46,4 @@ To add questions, edit `questions_data.py`. Run `build_db.py` again for practice
 
 ## Known limits
 
-- The correct answer is B in 395 of the 555 questions, and the options are not shuffled yet.
 - The questions have not been reviewed by a lecturer.

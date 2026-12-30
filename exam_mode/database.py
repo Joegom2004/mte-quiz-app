@@ -11,6 +11,7 @@ This is called the "single responsibility principle."
 """
 
 import os
+import random
 import sqlite3
 import sys
 from datetime import datetime
@@ -143,7 +144,25 @@ def get_questions(course_id, difficulty):
     """, (course_id, difficulty))
     rows = cursor.fetchall()
     conn.close()
-    return [dict(row) for row in rows]
+    return [_shuffle_options(dict(row)) for row in rows]
+
+
+def _shuffle_options(question):
+    """
+    Mixes up the four options of one question and updates correct_option
+    to match. The stored question is not changed.
+
+    WHY: most correct answers in the question bank are stored as B, so
+    without this a student could score well by always picking B.
+    """
+    letters = "ABCD"
+    texts = [question[f"option_{letter.lower()}"] for letter in letters]
+    order = [0, 1, 2, 3]
+    random.shuffle(order)
+    for letter, i in zip(letters, order):
+        question[f"option_{letter.lower()}"] = texts[i]
+    question["correct_option"] = letters[order.index(letters.index(question["correct_option"]))]
+    return question
 
 
 def save_attempt(student_name, matric_no, course_name, difficulty,

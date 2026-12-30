@@ -24,6 +24,14 @@ DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mte_quiz.db"
 QUESTIONS_PER_ROUND = 5  # matches the number of questions stored per difficulty
 
 
+def shuffle_options(texts, correct):
+    """Mix up the four option texts and return them with the new correct letter."""
+    order = [0, 1, 2, 3]
+    random.shuffle(order)
+    options = {letter: texts[i] for letter, i in zip("ABCD", order)}
+    return options, "ABCD"[order.index("ABCD".index(correct))]
+
+
 def get_connection():
     if not os.path.exists(DB_PATH):
         raise FileNotFoundError(
@@ -99,9 +107,8 @@ class QuizApp(tk.Tk):
         conn.close()
         questions = []
         for q, a, b, c, d, correct in rows:
-            questions.append(
-                {"question": q, "options": {"A": a, "B": b, "C": c, "D": d}, "correct": correct}
-            )
+            options, new_correct = shuffle_options([a, b, c, d], correct)
+            questions.append({"question": q, "options": options, "correct": new_correct})
         random.shuffle(questions)
         return questions
 
